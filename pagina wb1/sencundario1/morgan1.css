@@ -1,0 +1,277 @@
+:root {
+  --bg-fondo: #ffffff;
+  --bg-tarjeta: #e6e6f4;
+  --bg-tarjeta-hover: #dcdcf0;
+  --bg-tarjeta-acento: #f36838;
+  --bg-tarjeta-acento-hover: #e05727;
+
+  --borde-tarjeta: #cfd0e8;
+  --linea-divisora: rgba(7, 35, 68, 0.14);
+
+  --texto-principal: #072344;
+  --texto-secundario: #4b5563;
+  --texto-blanco: #ffffff;
+
+  --btn-azul-bg: #1885f2;
+  --btn-azul-hover: #0f72d6;
+  --btn-claro-bg: #ffffff;
+  --btn-claro-hover: #f8fafc;
+  --btn-borde-color: #94a3b8;
+}
+
+body.vista-secundaria {
+  background-color: var(--bg-fondo);
+  color: var(--texto-principal);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.45;
+  padding: 40px 20px;
+  margin: 0;
+}
+
+body.vista-secundaria * {
+  box-sizing: border-box;
+}
+
+body.vista-secundaria .contenedor-principal {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* Barra de navegación */
+body.vista-secundaria .barra-nav {
+  max-width: 1180px;
+  margin: 0 auto 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+body.vista-secundaria .nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--borde-tarjeta);
+  background-color: var(--bg-tarjeta);
+  color: var(--texto-principal);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+body.vista-secundaria .nav-link:hover {
+  background-color: var(--bg-tarjeta-hover);
+}
+
+body.vista-secundaria .nav-link.activo {
+  background-color: var(--btn-azul-bg);
+  color: var(--texto-blanco);
+  border-color: var(--btn-azul-bg);
+}
+
+/* Encabezados de sección */
+body.vista-secundaria .seccion-titulo {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-principal);
+  margin: 0 0 6px;
+}
+
+body.vista-secundaria .seccion-subtitulo {
+  font-size: 0.95rem;
+  color: var(--texto-secundario);
+  margin: 0 0 24px;
+}
+
+/* Grilla de cuadritos */
+body.vista-secundaria .grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  body.vista-secundaria .grid-tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body.vista-secundaria .grid-tarjetas {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cuadrito / Tarjeta */
+body.vista-secundaria .tarjeta {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde-tarjeta);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+body.vista-secundaria .tarjeta:hover {
+  background-color: var(--bg-tarjeta-hover);
+  transform: translateY(-2px);
+}
+
+/* Variante destacada en naranja coral */
+body.vista-secundaria .tarjeta--destacada {
+  background-color: var(--bg-tarjeta-acento);
+  border-color: var(--bg-tarjeta-acento);
+  color: var(--texto-blanco);
+}
+
+body.vista-secundaria .tarjeta--destacada:hover {
+  background-color: var(--bg-tarjeta-acento-hover);
+}
+
+body.vista-secundaria .tarjeta--destacada .tarjeta-nombre,
+body.vista-secundaria .tarjeta--destacada .tarjeta-curso-titulo,
+body.vista-secundaria .tarjeta--destacada .persona-nombre {
+  color: var(--texto-blanco);
+}
+
+body.vista-secundaria .tarjeta--destacada .tarjeta-nombre,
+body.vista-secundaria .tarjeta--destacada .tarjeta-curso-titulo,
+body.vista-secundaria .tarjeta--destacada .persona-fila + .persona-fila {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+body.vista-secundaria .tarjeta-curso-titulo {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0 0 14px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--linea-divisora);
+}
+
+body.vista-secundaria .tarjeta-nombre {
+  font-size: 1.08rem;
+  font-weight: 700;
+  padding: 0 0 14px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--linea-divisora);
+}
+
+/* Fila con avatar */
+body.vista-secundaria .persona-fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+body.vista-secundaria .persona-fila + .persona-fila {
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linea-divisora);
+}
+
+body.vista-secundaria .avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid var(--borde-tarjeta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+body.vista-secundaria .avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+body.vista-secundaria .persona-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+body.vista-secundaria .persona-nombre {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--texto-principal);
+}
+
+/* Botones píldora */
+body.vista-secundaria .botones-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body.vista-secundaria .btn-pildora {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.vista-secundaria .btn-pildora:active {
+  transform: scale(0.97);
+}
+
+body.vista-secundaria .btn-claro {
+  background-color: var(--btn-azul-bg);
+  color: var(--texto-blanco);
+  text-transform: uppercase;
+}
+
+body.vista-secundaria .btn-claro:hover {
+  background-color: var(--btn-azul-hover);
+}
+
+body.vista-secundaria .btn-borde {
+  background-color: var(--btn-claro-bg);
+  color: var(--texto-principal);
+  border: 1px solid var(--borde-tarjeta);
+  text-transform: none;
+  font-weight: 600;
+}
+
+body.vista-secundaria .btn-borde:hover {
+  background-color: var(--btn-claro-hover);
+  border-color: var(--btn-azul-bg);
+}
+
+body.vista-secundaria .btn-deshabilitado {
+  background-color: transparent;
+  color: var(--texto-secundario);
+  border: 1px dashed var(--btn-borde-color);
+  text-transform: uppercase;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+body.vista-secundaria .icono-in {
+  font-weight: 800;
+  font-size: 0.85rem;
+  line-height: 1;
+}
